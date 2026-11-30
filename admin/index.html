@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#24282E">
+<title>Bookings · Wiz Auto Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F3F4F6; --surface: #FFFFFF; --ink: #1B1E23; --muted: #5A606B; --line: #DADDE2;
+  --accent: #F59E0B; --accent-ink: #1A1300; --accent-text: #B45309; --accent-soft: #FDF1DC;
+  --navy: #24282E; --navy-deep: #181B20; --navy-ink: #F4F5F7; --navy-muted: #B3B9C2; --navy-line: #3B4048; --navy-accent: #FFB020;
+  --new: #B45309; --new-bg: #FDF1DC; --conf: #1D4ED8; --conf-bg: #DBEAFE; --done: #15803D; --done-bg: #DCFCE7; --canc: #6B7280; --canc-bg: #ECEEF1;
+  --display: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #222529; --surface: #2C3035; --ink: #ECEEF1; --muted: #A2A8B1; --line: #41464E;
+    --accent: #FFB020; --accent-text: #FFB020; --accent-soft: #3A2E1C;
+    --navy: #17191C; --navy-deep: #111316; --navy-line: #33373E;
+    --new: #FFB020; --new-bg: #3A2E1C; --conf: #93C5FD; --conf-bg: #1E2B45; --done: #86EFAC; --done-bg: #17321F; --canc: #A2A8B1; --canc-bg: #363A40;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #222529; --surface: #2C3035; --ink: #ECEEF1; --muted: #A2A8B1; --line: #41464E;
+  --accent: #FFB020; --accent-text: #FFB020; --accent-soft: #3A2E1C;
+  --navy: #17191C; --navy-deep: #111316; --navy-line: #33373E;
+  --new: #FFB020; --new-bg: #3A2E1C; --conf: #93C5FD; --conf-bg: #1E2B45; --done: #86EFAC; --done-bg: #17321F; --canc: #A2A8B1; --canc-bg: #363A40;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100vh; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--display); letter-spacing: -0.01em; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.wrap { width: 100%; max-width: 980px; margin-inline: auto; padding-inline: 16px; }
+@media (min-width: 700px) { .wrap { padding-inline: 28px; } }
+.ic { width: 1.15em; height: 1.15em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Header */
+.top { position: sticky; top: 0; z-index: 20; background: var(--navy); color: var(--navy-ink); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
+.mark { width: 36px; height: 36px; color: var(--navy-accent); flex: none; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.1; min-width: 0; }
+.brand-text b { font-family: var(--display); font-weight: 700; font-size: 1.02rem; letter-spacing: 0.06em; white-space: nowrap; }
+.brand-text i { font-style: normal; font-size: 0.78rem; color: var(--navy-muted); }
+.tools { display: flex; gap: 8px; align-items: center; }
+.tbtn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; min-width: 40px; padding: 6px 12px; border: 1px solid var(--navy-line); border-radius: 4px; background: transparent; color: var(--navy-ink); font: 600 0.9rem var(--body); text-decoration: none; cursor: pointer; }
+.tbtn:hover { border-color: var(--navy-accent); }
+.tbtn .txt { display: none; }
+@media (min-width: 640px) { .tbtn .txt { display: inline; } }
+.tbtn .i-sun { display: none; }
+.tbtn[data-mode="dark"] .i-sun { display: inline-block; }
+.tbtn[data-mode="dark"] .i-moon { display: none; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 18px; border-radius: 4px; border: 2px solid var(--accent); background: var(--accent); color: var(--accent-ink); font: 600 0.97rem var(--body); text-decoration: none; cursor: pointer; white-space: nowrap; }
+.btn:hover { filter: brightness(1.06); }
+.btn.line { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.btn.line:hover { border-color: var(--accent); filter: none; }
+.btn.wa { background: #25D366; border-color: #25D366; color: #052E16; }
+
+/* Banner */
+.banner { display: flex; gap: 10px; align-items: flex-start; margin-top: 18px; padding: 12px 14px; border: 1px dashed var(--accent-text); background: var(--accent-soft); border-radius: 4px; font-size: 0.93rem; }
+.banner .ic { color: var(--accent-text); margin-top: 3px; }
+
+/* Login */
+.login { max-width: 420px; margin: 56px auto; background: var(--surface); border: 1px solid var(--line); padding: 28px 24px; display: grid; gap: 16px; }
+.login h1 { font-size: 1.5rem; }
+.login p { color: var(--muted); font-size: 0.95rem; }
+label.lab { font: 600 0.76rem var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 6px; }
+input, select { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--ink); font: 1rem var(--body); }
+input:focus, select:focus { outline: 3px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.err { color: #DC2626; font-size: 0.93rem; }
+
+/* Dashboard */
+.page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; padding-block: 26px 16px; }
+.page-head h1 { font-size: clamp(1.6rem, 4vw, 2.1rem); }
+.page-head p { color: var(--muted); font-size: 0.93rem; }
+.tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font: 600 0.92rem var(--body); cursor: pointer; }
+.tab b { font-weight: 700; color: var(--ink); }
+.tab[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--navy-ink); }
+.tab[aria-pressed="true"] b { color: var(--navy-accent); }
+.filters { display: grid; gap: 10px; grid-template-columns: 1fr auto; margin-top: 12px; }
+@media (max-width: 560px) { .filters { grid-template-columns: 1fr; } }
+.search { position: relative; }
+.search .ic { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+.search input { padding-left: 38px; }
+
+.list { display: grid; gap: 12px; padding-block: 18px 56px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--line); padding: 16px 18px; display: grid; gap: 12px; min-width: 0; }
+.card[data-status="New"] { border-left-color: var(--new); }
+.card[data-status="Confirmed"] { border-left-color: var(--conf); }
+.card[data-status="Done"] { border-left-color: var(--done); }
+.card[data-status="Cancelled"] { border-left-color: var(--canc); opacity: 0.85; }
+.c-top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.c-top h3 { font-size: 1.12rem; font-weight: 600; overflow-wrap: anywhere; }
+.c-meta { color: var(--muted); font-size: 0.86rem; }
+.pill { flex: none; font: 700 0.72rem var(--display); letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+.pill.New { color: var(--new); background: var(--new-bg); }
+.pill.Confirmed { color: var(--conf); background: var(--conf-bg); }
+.pill.Done { color: var(--done); background: var(--done-bg); }
+.pill.Cancelled { color: var(--canc); background: var(--canc-bg); }
+.facts { display: grid; gap: 8px 20px; grid-template-columns: 1fr 1fr; }
+@media (min-width: 760px) { .facts { grid-template-columns: repeat(4, 1fr); } }
+.facts small { display: block; font: 600 0.7rem var(--display); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.facts span { overflow-wrap: anywhere; }
+.notes { background: var(--bg); border-radius: 4px; padding: 10px 12px; font-size: 0.95rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.c-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.c-actions select { width: auto; min-width: 150px; margin-left: auto; font-weight: 600; }
+@media (max-width: 520px) { .c-actions .btn { flex: 1; } .c-actions select { width: 100%; margin-left: 0; } }
+.empty { text-align: center; color: var(--muted); padding: 48px 16px; border: 1px dashed var(--line); background: var(--surface); }
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--navy); color: var(--navy-ink); padding: 10px 16px; border-radius: 4px; font-size: 0.93rem; box-shadow: 0 8px 24px rgba(0,0,0,.25); opacity: 0; pointer-events: none; transition: opacity .2s; }
+.toast.show { opacity: 1; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin .ic { animation: spin 0.8s linear infinite; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="mark" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="24" cy="26" r="15" stroke-width="5" stroke-dasharray="5.3 3.3"/>
+        <circle cx="24" cy="26" r="11.5" stroke-width="2"/>
+        <circle cx="24" cy="26" r="4" stroke-width="2"/>
+        <path d="M10 4 L22 16 M38 4 L26 16" stroke-width="3.2"/>
+      </g>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.3A8.4 8.4 0 1 1 21 11.5z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.5"/></symbol>
+  </defs>
+</svg>
+<script>
+try { var t = localStorage.getItem('wiz-theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../">
+      <svg class="mark" aria-hidden="true"><use href="#mark"/></svg>
+      <span class="brand-text"><b>WIZ AUTO SHOP</b><i>Bookings admin</i></span>
+    </a>
+    <div class="tools">
+      <button class="tbtn" id="themeBtn" type="button" data-mode="light" aria-label="Switch to dark mode"><svg class="ic i-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ic i-sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+      <a class="tbtn" href="../" aria-label="View website"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span class="txt">Website</span></a>
+      <button class="tbtn" id="logoutBtn" type="button" aria-label="Log out" hidden><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg><span class="txt">Log out</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="banner" id="demoBanner" hidden>
+    <svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>
+    <div><b>Demo mode.</b> No booking system is connected yet, so this page only shows test bookings made in this browser. Follow README.md to connect the Google Sheet.</div>
+  </div>
+
+  <form class="login" id="login" hidden>
+    <h1>Staff login</h1>
+    <p>Enter the admin key to see bookings from the website.</p>
+    <div>
+      <label class="lab" for="keyInput">Admin key</label>
+      <input id="keyInput" type="password" autocomplete="current-password" required>
+    </div>
+    <p class="err" id="loginErr" hidden></p>
+    <button class="btn" type="submit" id="loginBtn">Log in</button>
+  </form>
+
+  <section id="dash" hidden>
+    <div class="page-head">
+      <div>
+        <h1>Bookings</h1>
+        <p id="updated">Loading…</p>
+      </div>
+      <button class="btn line" id="refreshBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Refresh</button>
+    </div>
+    <div class="tabs" role="group" aria-label="Filter by status" id="tabs"></div>
+    <div class="filters">
+      <div class="search">
+        <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="q" type="search" placeholder="Search name, phone, vehicle or reference" aria-label="Search bookings">
+      </div>
+      <select id="sort" aria-label="Sort bookings">
+        <option value="new">Newest first</option>
+        <option value="date">By preferred date</option>
+      </select>
+    </div>
+    <div class="list" id="list"></div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../config.js"></script>
+<script>
+(function () {
+  // ---------------------------------------------------------------
+  // The booking system URL is set once in /config.js (see README.md).
+  var BOOKING_API_URL = (window.WIZ_CONFIG && window.WIZ_CONFIG.bookingApiUrl) || '';
+  // ---------------------------------------------------------------
+
+  var DEMO = !BOOKING_API_URL;
+  var STATUSES = ['New', 'Confirmed', 'Done', 'Cancelled'];
+  var state = { all: [], filter: 'New', q: '', sort: 'new', key: '' };
+  var $ = function (id) { return document.getElementById(id); };
+
+  // Theme (shared with the main site)
+  var themeBtn = $('themeBtn');
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function mode() { var a = document.documentElement.getAttribute('data-theme'); return a === 'dark' || a === 'light' ? a : (mq && mq.matches ? 'dark' : 'light'); }
+  function syncTheme() { var m = mode(); themeBtn.setAttribute('data-mode', m); themeBtn.setAttribute('aria-label', m === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'); }
+  themeBtn.addEventListener('click', function () { var n = mode() === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); try { localStorage.setItem('wiz-theme', n); } catch (e) {} syncTheme(); });
+  if (mq && mq.addEventListener) mq.addEventListener('change', syncTheme);
+  syncTheme();
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function toast(t) { var el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove('show'); }, 2200); }
+
+  // --- Data layer -------------------------------------------------
+  function api(body) {
+    body.key = state.key;
+    return fetch(BOOKING_API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) { if (!res.ok) { var e = new Error(res.error || 'Request failed'); e.code = res.error; throw e; } return res; });
+  }
+  function demoRead() { try { return JSON.parse(localStorage.getItem('wiz-bookings-demo') || '[]'); } catch (e) { return []; } }
+  function load() {
+    if (DEMO) return Promise.resolve(demoRead());
+    return api({ action: 'list' }).then(function (r) { return r.bookings; });
+  }
+  function setStatus(id, status) {
+    if (DEMO) {
+      var list = demoRead();
+      list.forEach(function (b) { if (b.id === id) b.status = status; });
+      try { localStorage.setItem('wiz-bookings-demo', JSON.stringify(list)); } catch (e) {}
+      return Promise.resolve();
+    }
+    return api({ action: 'update', id: id, status: status });
+  }
+
+  // --- Formatting -------------------------------------------------
+  function waNumber(phone) {
+    var d = String(phone || '').replace(/\D/g, '');
+    if (d.indexOf('00') === 0) d = d.slice(2);
+    if (d.charAt(0) === '0') d = '27' + d.slice(1);
+    else if (d.length === 9) d = '27' + d;
+    return d;
+  }
+  function telHref(phone) { var d = String(phone || '').replace(/[^\d+]/g, ''); return 'tel:' + d; }
+  function prefDate(iso) {
+    if (!iso) return '';
+    var d = /^\d{4}-\d{2}-\d{2}$/.test(iso) ? new Date(iso + 'T00:00:00') : new Date(iso);
+    return isNaN(d) ? iso : d.toLocaleDateString('en-ZA', { weekday: 'short', day: 'numeric', month: 'short' });
+  }
+  function ago(iso) {
+    var d = new Date(iso); if (isNaN(d)) return iso || '';
+    var s = (Date.now() - d) / 1000;
+    if (s < 60) return 'just now';
+    if (s < 3600) return Math.floor(s / 60) + ' min ago';
+    if (s < 86400) return Math.floor(s / 3600) + ' h ago';
+    if (s < 172800) return 'yesterday';
+    return d.toLocaleDateString('en-ZA', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+  function waText(b) {
+    var first = String(b.name || '').split(' ')[0];
+    var when = [prefDate(b.date), b.time].filter(Boolean).join(' ');
+    return 'Hi ' + first + ', this is Wiz Auto Shop about your booking ' + b.id + ' for ' + (b.service || 'a service') + (b.vehicle ? ' on your ' + b.vehicle : '') + '.' + (when ? ' You asked for ' + when + '.' : '') + ' ';
+  }
+
+  // --- Rendering --------------------------------------------------
+  function counts() {
+    var c = { All: state.all.length };
+    STATUSES.forEach(function (s) { c[s] = 0; });
+    state.all.forEach(function (b) { c[b.status] = (c[b.status] || 0) + 1; });
+    return c;
+  }
+  function renderTabs() {
+    var c = counts();
+    $('tabs').innerHTML = ['New', 'Confirmed', 'Done', 'Cancelled', 'All'].map(function (s) {
+      return '<button class="tab" type="button" data-f="' + s + '" aria-pressed="' + (state.filter === s) + '">' + s + ' <b>' + (c[s] || 0) + '</b></button>';
+    }).join('');
+  }
+  function visible() {
+    var q = state.q.toLowerCase();
+    var out = state.all.filter(function (b) {
+      if (state.filter !== 'All' && b.status !== state.filter) return false;
+      if (!q) return true;
+      return [b.id, b.name, b.phone, b.vehicle, b.service, b.notes].join(' ').toLowerCase().indexOf(q) > -1;
+    });
+    out.sort(state.sort === 'date'
+      ? function (a, b) { return (a.date || '9999') < (b.date || '9999') ? -1 : (a.date || '9999') > (b.date || '9999') ? 1 : 0; }
+      : function (a, b) { return new Date(b.created) - new Date(a.created); });
+    return out;
+  }
+  function card(b) {
+    var when = [prefDate(b.date), b.time].filter(Boolean).join(', ') || 'Any time';
+    return '<article class="card" data-status="' + esc(b.status) + '">' +
+      '<div class="c-top"><div><h3>' + esc(b.name) + '</h3><p class="c-meta">' + esc(b.id) + ' · received ' + esc(ago(b.created)) + '</p></div>' +
+      '<span class="pill ' + esc(b.status) + '">' + esc(b.status) + '</span></div>' +
+      '<div class="facts">' +
+        '<div><small>Service</small><span>' + esc(b.service || '—') + '</span></div>' +
+        '<div><small>Vehicle</small><span>' + esc(b.vehicle || '—') + '</span></div>' +
+        '<div><small>Preferred</small><span>' + esc(when) + '</span></div>' +
+        '<div><small>Phone</small><span>' + esc(b.phone) + '</span></div>' +
+      '</div>' +
+      (b.notes ? '<p class="notes">' + esc(b.notes) + '</p>' : '') +
+      '<div class="c-actions">' +
+        '<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/' + waNumber(b.phone) + '?text=' + encodeURIComponent(waText(b)) + '"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</a>' +
+        '<a class="btn line" href="' + esc(telHref(b.phone)) + '"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>' +
+        '<select data-id="' + esc(b.id) + '" aria-label="Status for ' + esc(b.name) + '">' +
+          STATUSES.map(function (s) { return '<option' + (s === b.status ? ' selected' : '') + '>' + s + '</option>'; }).join('') +
+        '</select>' +
+      '</div></article>';
+  }
+  function render() {
+    renderTabs();
+    var v = visible();
+    $('list').innerHTML = v.length ? v.map(card).join('') :
+      '<div class="empty">' + (state.all.length ? 'No bookings match this filter.' : 'No bookings yet. New online bookings from the website will show up here.') + '</div>';
+  }
+
+  // --- Flow -------------------------------------------------------
+  function refresh(quiet) {
+    var btn = $('refreshBtn'); btn.classList.add('spin');
+    return load().then(function (list) {
+      state.all = (list || []).map(function (b) { b.status = STATUSES.indexOf(b.status) > -1 ? b.status : 'New'; return b; });
+      $('updated').textContent = state.all.length + ' booking' + (state.all.length === 1 ? '' : 's') + ' · updated ' + new Date().toLocaleTimeString('en-ZA', { hour: '2-digit', minute: '2-digit' });
+      render();
+      if (!quiet) toast('Bookings updated');
+    }).catch(function (e) {
+      if (e.code === 'unauthorized') { logout('That key did not work. Please log in again.'); return; }
+      $('updated').textContent = 'Could not load bookings. Check your connection and tap Refresh.';
+    }).then(function () { btn.classList.remove('spin'); });
+  }
+  function showDash() {
+    $('login').hidden = true; $('dash').hidden = false; $('logoutBtn').hidden = DEMO;
+    refresh(true);
+  }
+  function logout(message) {
+    state.key = ''; state.all = [];
+    try { sessionStorage.removeItem('wiz-admin-key'); } catch (e) {}
+    $('dash').hidden = true; $('logoutBtn').hidden = true; $('login').hidden = false;
+    $('loginErr').hidden = !message; $('loginErr').textContent = message || '';
+    $('keyInput').value = ''; $('keyInput').focus();
+  }
+
+  $('login').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = $('loginBtn');
+    state.key = $('keyInput').value.trim();
+    btn.disabled = true; btn.textContent = 'Checking…';
+    api({ action: 'list' }).then(function (r) {
+      try { sessionStorage.setItem('wiz-admin-key', state.key); } catch (e) {}
+      state.all = r.bookings || [];
+      showDash();
+    }).catch(function (err) {
+      $('loginErr').hidden = false;
+      $('loginErr').textContent = err.code === 'unauthorized' ? 'That key is not right.' : err.code === 'admin_key_not_set' ? 'The admin key has not been set up in Google Apps Script yet (see README.md).' : 'Could not reach the booking system. Check your connection.';
+    }).then(function () { btn.disabled = false; btn.textContent = 'Log in'; });
+  });
+  $('logoutBtn').addEventListener('click', function () { logout(); });
+  $('refreshBtn').addEventListener('click', function () { refresh(false); });
+  $('tabs').addEventListener('click', function (e) { var t = e.target.closest('[data-f]'); if (!t) return; state.filter = t.getAttribute('data-f'); render(); });
+  $('q').addEventListener('input', function (e) { state.q = e.target.value.trim(); render(); });
+  $('sort').addEventListener('change', function (e) { state.sort = e.target.value; render(); });
+  $('list').addEventListener('change', function (e) {
+    var sel = e.target.closest('select[data-id]'); if (!sel) return;
+    var id = sel.getAttribute('data-id'), status = sel.value;
+    var b = state.all.filter(function (x) { return x.id === id; })[0];
+    var prev = b.status; b.status = status; render();
+    setStatus(id, status).then(function () { toast(id + ' marked ' + status); })
+      .catch(function () { b.status = prev; render(); toast('Could not save. Try again.'); });
+  });
+  // Keep the list fresh while the page is open.
+  setInterval(function () { if (!$('dash').hidden && document.visibilityState === 'visible') refresh(true); }, 60000);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && !$('dash').hidden) refresh(true); });
+
+  // Start
+  if (DEMO) { $('demoBanner').hidden = false; showDash(); }
+  else {
+    try { state.key = sessionStorage.getItem('wiz-admin-key') || ''; } catch (e) {}
+    if (state.key) showDash(); else logout();
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Wiz Auto Shop in Sonheuwel, Mbombela. Engine diagnostics, gearbox repairs, brakes, clutch, suspension and servicing. Call 079 694 8072.">
+<meta name="theme-color" content="#24282E">
+<title>Wiz Auto Shop | Car repairs and servicing in Mbombela</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: slim contact bar, header, navy hero split with photo, bordered service grid, full-width workshop photo with company text, contact section, navy footer. */
+:root {
+  --bg: #F3F4F6;
+  --surface: #FFFFFF;
+  --ink: #1B1E23;
+  --muted: #5A606B;
+  --line: #DADDE2;
+  --accent: #F59E0B;
+  --accent-ink: #1A1300;
+  --accent-text: #B45309;
+  --accent-soft: #FDF1DC;
+  --navy: #24282E;
+  --navy-deep: #181B20;
+  --navy-ink: #F4F5F7;
+  --navy-muted: #B3B9C2;
+  --navy-line: #3B4048;
+  --navy-accent: #FFB020;
+  --emblem-fill: #24282E;
+  --display: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #222529;
+    --surface: #2C3035;
+    --ink: #ECEEF1;
+    --muted: #A2A8B1;
+    --line: #41464E;
+    --accent: #FFB020;
+    --accent-ink: #1A1300;
+    --accent-text: #FFB020;
+    --accent-soft: #3A2E1C;
+    --navy: #17191C;
+    --navy-deep: #111316;
+    --navy-ink: #F4F5F7;
+    --navy-muted: #A9AFB8;
+    --navy-line: #33373E;
+    --navy-accent: #FFB020;
+    --emblem-fill: #17191C;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #222529;
+  --surface: #2C3035;
+  --ink: #ECEEF1;
+  --muted: #A2A8B1;
+  --line: #41464E;
+  --accent: #FFB020;
+  --accent-ink: #1A1300;
+  --accent-text: #FFB020;
+  --accent-soft: #3A2E1C;
+  --navy: #17191C;
+  --navy-deep: #111316;
+  --navy-ink: #F4F5F7;
+  --navy-muted: #A9AFB8;
+  --navy-line: #33373E;
+  --navy-accent: #FFB020;
+  --emblem-fill: #17191C;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; letter-spacing: -0.01em; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.wrap { width: 100%; max-width: 1180px; margin-inline: auto; padding-inline: 16px; }
+@media (min-width: 700px) { .wrap { padding-inline: 32px; } }
+.ic { width: 1.2em; height: 1.2em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Contact bar */
+.util { background: var(--navy-deep); color: var(--navy-muted); font-size: 0.88rem; }
+.util .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-block: 8px; }
+.util span, .util a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+.util a:hover { color: var(--navy-ink); }
+.util .ic { color: var(--navy-accent); width: 1.1em; height: 1.1em; }
+.util .hide-sm { display: none; }
+@media (min-width: 820px) { .util .hide-sm { display: inline-flex; } }
+
+/* Header */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; }
+.mark { width: 42px; height: 42px; color: var(--accent-text); flex: none; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.1; min-width: 0; }
+.brand-text b { font-family: var(--display); font-weight: 700; font-size: 1.18rem; letter-spacing: 0.06em; white-space: nowrap; }
+.brand-text i { font-style: normal; font-size: 0.78rem; color: var(--muted); letter-spacing: 0.03em; white-space: nowrap; }
+.nav { display: none; gap: 30px; font-weight: 600; font-size: 0.95rem; }
+.nav a { text-decoration: none; color: var(--muted); padding-block: 8px; border-bottom: 2px solid transparent; }
+.nav a:hover { color: var(--ink); border-bottom-color: var(--accent); }
+@media (min-width: 900px) { .nav { display: flex; } }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 10px 24px; border-radius: 4px; border: 2px solid var(--accent); background: var(--accent); color: var(--accent-ink); font-family: var(--body); font-weight: 600; font-size: 1rem; text-decoration: none; cursor: pointer; }
+.btn:hover { filter: brightness(1.07); }
+.btn.sm { min-height: 42px; padding: 6px 14px; font-size: 0.95rem; white-space: nowrap; }
+@media (max-width: 400px) { .brand-text i { display: none; } .mark { width: 36px; height: 36px; } }
+.btn.ghost { background: transparent; color: var(--navy-ink); border-color: var(--navy-line); }
+.btn.ghost:hover { border-color: var(--navy-accent); filter: none; }
+.btn.white { background: #FFFFFF; border-color: #FFFFFF; color: #0B1D36; }
+.btn .t-long { display: none; }
+@media (min-width: 520px) { .btn .t-long { display: inline; } .btn .t-short { display: none; } }
+
+.actions { display: flex; align-items: center; gap: 10px; }
+.theme { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; min-width: 42px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); font-family: var(--body); font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+.theme:hover { border-color: var(--accent); color: var(--accent-text); }
+.theme .i-sun { display: none; }
+.theme[data-mode="dark"] .i-sun { display: inline-block; }
+.theme[data-mode="dark"] .i-moon { display: none; }
+.theme-text { display: none; }
+@media (min-width: 640px) { .theme-text { display: inline; } }
+
+/* Hero */
+.hero { position: relative; background: var(--navy); color: var(--navy-ink); overflow: hidden; isolation: isolate; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("assets/img/hero-bg.jpg") center / cover no-repeat; filter: grayscale(0.85) brightness(0.9); opacity: 0.34; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--navy) 0%, transparent 70%); opacity: 0.55; }
+.hero .wrap { display: grid; gap: 36px; padding-block: 48px 0; }
+@media (min-width: 940px) { .hero .wrap { grid-template-columns: 1.1fr 0.9fr; gap: 56px; padding-block: 0; align-items: stretch; } }
+.hero-copy { display: flex; flex-direction: column; gap: 22px; justify-content: center; padding-block: 0 8px; min-width: 0; }
+@media (min-width: 940px) { .hero-copy { padding-block: 84px; } }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--navy-accent); }
+.eyebrow::before { content: ""; width: 28px; height: 2px; background: currentColor; }
+h1 { font-weight: 700; font-size: clamp(2.2rem, 5.4vw, 3.7rem); line-height: 1.08; }
+.hero .lead { max-width: 54ch; color: var(--navy-muted); font-size: 1.12rem; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.ticks { display: flex; flex-wrap: wrap; gap: 10px 28px; padding-top: 22px; border-top: 1px solid var(--navy-line); font-weight: 600; font-size: 0.97rem; }
+.ticks li { display: inline-flex; align-items: center; gap: 8px; }
+.ticks .ic { color: var(--navy-accent); }
+.hero-photo { position: relative; min-width: 0; min-height: 320px; margin-inline: -16px; }
+@media (min-width: 700px) { .hero-photo { margin-inline: -32px; } }
+@media (min-width: 940px) { .hero-photo { margin-inline: 0 calc(-1 * max(32px, (100vw - 1180px) / 2 + 32px)); min-height: 560px; } }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; aspect-ratio: 4 / 3; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 34%); mask-image: linear-gradient(to bottom, transparent 0, #000 34%); }
+@media (min-width: 940px) { .hero-photo img { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 26%); mask-image: linear-gradient(to right, transparent 0, #000 26%); } }
+@media (min-width: 940px) { .hero-photo img { position: absolute; inset: 0; aspect-ratio: auto; } }
+/* Contact strip that overlaps the hero edge */
+.strip-wrap { position: relative; z-index: 5; margin-top: -44px; }
+.strip { display: grid; grid-template-columns: 1fr; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22); }
+.cell { display: flex; align-items: center; gap: 16px; padding: 20px 22px; text-decoration: none; border-top: 1px solid var(--line); min-width: 0; }
+.cell:first-child { border-top: 0; }
+a.cell:hover { background: var(--accent-soft); }
+.cell .ic { width: 28px; height: 28px; color: var(--accent-text); }
+.cell small { display: block; font-family: var(--display); font-weight: 600; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.cell b { display: block; font-weight: 600; font-size: 1.05rem; line-height: 1.35; overflow-wrap: anywhere; }
+@media (min-width: 760px) { .strip { grid-template-columns: repeat(3, 1fr); } .cell { border-top: 0; border-left: 1px solid var(--line); } .cell:first-child { border-left: 0; } }
+
+/* Sections */
+.section { padding-block: 72px; }
+.head { max-width: 680px; display: flex; flex-direction: column; gap: 12px; margin-bottom: 36px; }
+.head .eyebrow { color: var(--accent-text); }
+h2 { font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.14; }
+.head p { color: var(--muted); }
+
+.grid { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+@media (min-width: 600px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+.svc { background: var(--surface); padding: 28px 24px 30px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.svc .tile { width: 48px; height: 48px; display: grid; place-items: center; color: var(--accent-text); background: var(--accent-soft); border-radius: 4px; }
+.svc .tile .ic { width: 26px; height: 26px; }
+.svc h3 { font-weight: 600; font-size: 1.15rem; line-height: 1.25; }
+.svc p { color: var(--muted); font-size: 0.97rem; }
+
+/* About */
+.photo-band { position: relative; margin-bottom: 44px; border: 1px solid var(--line); }
+.photo-band img { width: 100%; height: auto; aspect-ratio: 1079 / 430; object-fit: cover; object-position: 50% 62%; }
+@media (max-width: 640px) { .photo-band img { aspect-ratio: 16 / 10; object-position: 40% 65%; } }
+.about { display: grid; gap: 36px; }
+@media (min-width: 900px) { .about { grid-template-columns: 1fr 1fr; gap: 72px; } }
+.about > * { min-width: 0; }
+.about .head { margin-bottom: 0; }
+.pillars { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.pillar { display: grid; grid-template-columns: 40px 1fr; gap: 16px; padding-block: 20px; border-bottom: 1px solid var(--line); }
+.pillar .ic { width: 30px; height: 30px; color: var(--accent-text); margin-top: 2px; }
+.pillar h3 { font-weight: 600; font-size: 1.1rem; }
+.pillar p { color: var(--muted); font-size: 0.98rem; }
+.brands { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; color: var(--muted); font-size: 0.95rem; }
+.brands .ic { color: var(--accent-text); }
+.chip { font-family: var(--display); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); border: 1px solid var(--line); background: var(--surface); padding: 4px 12px; }
+
+/* Workshop gallery */
+.gallery { display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .gallery { grid-template-columns: repeat(3, 1fr); } }
+.shot { position: relative; margin: 0; overflow: hidden; border: 1px solid var(--line); background: var(--navy); min-width: 0; }
+.shot img { width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform .5s ease; }
+@media (max-width: 639px) { .shot img { aspect-ratio: 4 / 3; } }
+.shot:hover img { transform: scale(1.03); }
+.shot figcaption { position: absolute; inset: auto 0 0 0; padding: 40px 18px 16px; color: #F4F5F7; background: linear-gradient(to top, rgba(17,19,22,.92), rgba(17,19,22,0)); font-size: 0.95rem; line-height: 1.4; }
+.shot figcaption b { display: block; font-family: var(--display); font-weight: 600; font-size: 1.05rem; color: #FFFFFF; }
+@media (prefers-reduced-motion: reduce) { .shot img { transition: none; } }
+
+/* Contact */
+.contact { background: var(--surface); border-block: 1px solid var(--line); }
+.contact-grid { display: grid; gap: 40px; }
+@media (min-width: 940px) { .contact-grid { grid-template-columns: 1.05fr 0.95fr; gap: 64px; } }
+.contact-grid > * { min-width: 0; }
+.form { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 560px) { .form { grid-template-columns: 1fr 1fr; } .form .full { grid-column: 1 / -1; } }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field label { font-family: var(--display); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.field input, .field select, .field textarea { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1rem; }
+.field textarea { min-height: 110px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 3px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.hint { font-size: 0.9rem; color: var(--muted); }
+.field label .opt { text-transform: none; letter-spacing: 0; font-weight: 500; font-family: var(--body); font-size: 0.85rem; }
+.field input[aria-invalid="true"] { border-color: #DC2626; outline-color: #DC2626; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+/* Two ways to book */
+.book-actions { display: grid; gap: 12px; grid-template-columns: 1fr; padding-top: 4px; }
+@media (min-width: 560px) { .book-actions { grid-template-columns: 1fr 1fr; } }
+.book-actions .btn { width: 100%; }
+.btn.wa { background: #25D366; border-color: #25D366; color: #052E16; }
+.btn[disabled] { opacity: 0.6; cursor: progress; }
+.book-note { font-size: 0.9rem; color: var(--muted); }
+.notice { display: none; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 4px; border: 1px solid var(--line); background: var(--bg); font-size: 0.97rem; }
+.notice.show { display: flex; }
+.notice .ic { width: 22px; height: 22px; margin-top: 2px; }
+.notice.ok { border-color: #16A34A; background: color-mix(in srgb, #16A34A 10%, var(--surface)); }
+.notice.ok .ic { color: #16A34A; }
+.notice.err { border-color: #DC2626; background: color-mix(in srgb, #DC2626 9%, var(--surface)); }
+.notice.err .ic { color: #DC2626; }
+.notice b { font-weight: 600; }
+
+.details { background: var(--navy); color: var(--navy-ink); padding: 32px 28px; position: relative; overflow: hidden; }
+.details h3 { font-weight: 700; font-size: 1.4rem; margin-bottom: 4px; }
+.details .emblem { position: absolute; right: -40px; bottom: -30px; width: 280px; height: auto; color: var(--navy-line); opacity: 0.7; pointer-events: none; }
+.rows { position: relative; margin-top: 18px; border-top: 1px solid var(--navy-line); }
+.row { display: grid; grid-template-columns: 26px 1fr auto; gap: 14px; align-items: center; padding-block: 15px; border-bottom: 1px solid var(--navy-line); }
+.row > .ic { color: var(--navy-accent); width: 22px; height: 22px; }
+.row .lab { font-family: var(--display); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--navy-muted); }
+.row .val { overflow-wrap: anywhere; }
+.row .val a { text-decoration: none; }
+.row .val small { display: block; color: var(--navy-muted); font-size: 0.88rem; line-height: 1.4; }
+.copy { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 4px 10px; background: transparent; color: var(--navy-ink); border: 1px solid var(--navy-line); border-radius: 4px; font-family: var(--body); font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+.copy:hover { border-color: var(--navy-accent); }
+.copy .ic { width: 15px; height: 15px; }
+.details .btn { margin-top: 24px; position: relative; }
+
+/* Footer */
+.foot { background: var(--navy-deep); color: var(--navy-muted); font-size: 0.92rem; }
+.foot .wrap { display: grid; gap: 28px; padding-block: 44px 28px; }
+@media (min-width: 820px) { .foot .wrap { grid-template-columns: 1.3fr 1fr 1fr; gap: 48px; } }
+.foot .brand-text b { color: var(--navy-ink); }
+.foot .brand-text i { color: var(--navy-muted); }
+.foot .mark { color: var(--navy-accent); }
+.foot h4 { margin: 0 0 10px; font-family: var(--display); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy-ink); }
+.foot ul { display: flex; flex-direction: column; gap: 6px; }
+.foot a { text-decoration: none; }
+.foot a:hover { color: var(--navy-ink); }
+.foot .legal { grid-column: 1 / -1; border-top: 1px solid var(--navy-line); padding-top: 18px; font-size: 0.86rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="mark" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="24" cy="26" r="15" stroke-width="5" stroke-dasharray="5.3 3.3"/>
+        <circle cx="24" cy="26" r="11.5" stroke-width="2"/>
+        <circle cx="24" cy="26" r="4" stroke-width="2"/>
+        <path d="M10 4 L22 16 M38 4 L26 16" stroke-width="3.2"/>
+      </g>
+    </symbol>
+    <g id="piston">
+      <rect x="-24" y="-62" width="48" height="44" rx="5" style="fill:var(--emblem-fill)"/>
+      <path d="M-24 -52h48M-24 -44h48M-24 -36h48"/>
+      <circle cx="0" cy="-22" r="4" style="fill:var(--emblem-fill)"/>
+      <path d="M-7 -18 L-10 38 L10 38 L7 -18 Z" style="fill:var(--emblem-fill)"/>
+      <circle cx="0" cy="48" r="13" style="fill:var(--emblem-fill)"/>
+      <circle cx="0" cy="48" r="5"/>
+    </g>
+    <g id="wrench">
+      <rect x="-6.5" y="-70" width="13" height="140" rx="6.5" style="fill:var(--emblem-fill)"/>
+      <circle cx="0" cy="-74" r="19" style="fill:var(--emblem-fill)"/>
+      <rect x="-8" y="-98" width="16" height="24" style="fill:var(--emblem-fill);stroke:none"/>
+      <path d="M-8 -94 V-80 A8 8 0 0 0 8 -80 V-94"/>
+      <circle cx="0" cy="72" r="15" style="fill:var(--emblem-fill)"/>
+      <circle cx="0" cy="72" r="6"/>
+    </g>
+    <symbol id="emblem" viewBox="70 -10 340 430">
+      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="240" cy="255" r="139" stroke-width="22" stroke-dasharray="22.5 13.6"/>
+        <circle cx="240" cy="255" r="126"/>
+        <circle cx="240" cy="255" r="112"/>
+        <circle cx="240" cy="255" r="100" stroke-dasharray="2 7"/>
+        <use href="#piston" transform="translate(208 262) rotate(-24)"/>
+        <use href="#piston" transform="translate(272 262) rotate(24)"/>
+        <use href="#wrench" transform="translate(240 82) rotate(40)"/>
+        <use href="#wrench" transform="translate(240 82) rotate(-40)"/>
+        <circle cx="240" cy="82" r="5" style="fill:var(--emblem-fill)"/>
+      </g>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 5 12 2.5-6H21"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-engine" viewBox="0 0 24 24"><path d="M4 10h2V8h3V6h6v2h2l2 2h1v7h-3l-2 2H8l-2-2v-2H4z"/><path d="M10 12h5M10 15h5"/></symbol>
+    <symbol id="i-gearbox" viewBox="0 0 24 24"><circle cx="6" cy="5" r="1.7"/><circle cx="12" cy="5" r="1.7"/><circle cx="18" cy="5" r="1.7"/><circle cx="6" cy="19" r="1.7"/><circle cx="12" cy="19" r="1.7"/><circle cx="18" cy="19" r="1.7"/><path d="M6 6.7v10.6M12 6.7v10.6M18 6.7v10.6M6 12h12"/></symbol>
+    <symbol id="i-clutch" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></symbol>
+    <symbol id="i-brake" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="6.5" r="0.7"/><circle cx="17.5" cy="12" r="0.7"/><circle cx="12" cy="17.5" r="0.7"/><circle cx="6.5" cy="12" r="0.7"/></symbol>
+    <symbol id="i-spring" viewBox="0 0 24 24"><path d="M12 2v3l5 2-10 3 10 3-10 3 5 2v4"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.3A8.4 8.4 0 1 1 21 11.5z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.5"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M3 14l2-6a2 2 0 0 1 1.9-1.4h10.2A2 2 0 0 1 19 8l2 6v4h-2.5M3 14v4h2.5M3 14h18"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/></symbol>
+  </defs>
+</svg>
+
+<script>
+try { var t = localStorage.getItem('wiz-theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<div class="util">
+  <div class="wrap">
+    <span><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Opens 7:30 am</span>
+    <span class="hide-sm"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>62 Bester Street, Sonheuwel Central, Mbombela</span>
+    <a href="mailto:wizautoshop@gmail.com"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>wizautoshop@gmail.com</a>
+  </div>
+</div>
+
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Wiz Auto Shop home">
+      <svg class="mark" aria-hidden="true"><use href="#mark"/></svg>
+      <span class="brand-text"><b>WIZ AUTO SHOP</b><i>Quality and service meet</i></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#workshop">Workshop</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="actions">
+      <button class="theme" id="themeBtn" type="button" data-mode="light" aria-label="Switch to dark mode"><svg class="ic i-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ic i-sun" aria-hidden="true"><use href="#i-sun"/></svg><span class="theme-text">Dark mode</span></button>
+      <a class="btn sm" href="tel:+27796948072" aria-label="Call 079 694 8072"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span class="t-long">079 694 8072</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">Auto repair and servicing, Mbombela</p>
+        <h1>Professional vehicle repair and servicing you can rely on.</h1>
+        <p class="lead">Engine diagnostics, gearbox repairs, brake and suspension work, electrical fault finding and routine maintenance, delivered with excellent service, fair pricing and a focus on your satisfaction.</p>
+        <div class="cta">
+          <a class="btn" href="#contact"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Book a service</a>
+          <a class="btn ghost" href="tel:+27796948072"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>079 694 8072</a>
+        </div>
+        <ul class="ticks">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg>Excellent service</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg>Fair pricing</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg>Customer satisfaction</li>
+        </ul>
+      </div>
+      <div class="hero-photo">
+        <img src="assets/img/hero-engine.jpg" width="1600" height="1200" alt="Wiz Auto Shop technicians working in the engine bay of a Volkswagen Polo" fetchpriority="high">
+      </div>
+    </div>
+  </section>
+
+
+  <div class="wrap strip-wrap">
+    <div class="strip">
+      <a class="cell" href="tel:+27796948072"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span><small>Call us</small><b>079 694 8072</b></span></a>
+      <a class="cell" href="https://www.google.com/maps/search/?api=1&amp;query=62+Bester+Street+Sonheuwel+Mbombela+1201" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span><small>Visit us</small><b>62 Bester Street, Sonheuwel</b></span></a>
+      <div class="cell"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span><small>Opening time</small><b>Opens 7:30 am</b></span></div>
+    </div>
+  </div>
+
+  <section class="section wrap" id="services">
+    <div class="head">
+      <p class="eyebrow">Services</p>
+      <h2>Repairs and maintenance under one roof</h2>
+      <p>From routine servicing to a full engine overhaul, we look after the mechanical and electrical needs of your vehicle.</p>
+    </div>
+    <div class="grid">
+      <article class="svc">
+        <div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-pulse"/></svg></div>
+        <h3>Engine diagnostics</h3>
+        <p>We trace the fault before parts are replaced, so you only pay for the repair you need.</p>
+      </article>
+      <article class="svc">
+        <div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></div>
+        <h3>Electrical fault finding</h3>
+        <p>Warning lights, battery drain, failing sensors and wiring faults traced to their source.</p>
+      </article>
+      <article class="svc">
+        <div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-engine"/></svg></div>
+        <h3>Engine overhaul</h3>
+        <p>Engine repairs and rebuilds for lost power, knocking, smoke or oil loss.</p>
+      </article>
+      <article class="svc">
+        <div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-gearbox"/></svg></div>
+        <h3>Gearbox repairs</h3>
+        <p>Repairs for slipping, grinding and hard shifting on manual and automatic gearboxes.</p>
+      </article>
+      <article class="svc">
+        <div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-clutch"/></svg></div>
+        <h3>Clutch replacement</h3>
+        <p>A new clutch fitted when yours slips, judders or the pedal no longer feels right.</p>
+      </article>
+      <article class="svc">
+        <div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-brake"/></svg></div>
+        <h3>Brake repairs</h3>
+        <p>Pads, discs and brake system work so your vehicle stops when it needs to.</p>
+      </article>
+      <article class="svc">
+        <div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-spring"/></svg></div>
+        <h3>Suspension</h3>
+        <p>Shocks, springs and bushes for a steady, comfortable ride on every road.</p>
+      </article>
+      <article class="svc">
+        <div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg></div>
+        <h3>Major and minor services</h3>
+        <p>Scheduled servicing and routine maintenance, from oil changes to full major services.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section wrap" id="about" style="padding-top:8px">
+    <figure class="photo-band" style="margin-inline:0">
+      <img src="assets/img/workshop-floor.jpg" width="1800" height="1350" alt="Cars being repaired on the Wiz Auto Shop workshop floor, with a vehicle lift in the middle" loading="lazy">
+    </figure>
+    <div class="about">
+      <div class="head">
+        <p class="eyebrow">About Wiz Auto Shop</p>
+        <h2>A workshop focused on doing the job properly</h2>
+        <p>Wiz Auto Shop is a professional auto repair workshop in Sonheuwel, Mbombela. We combine quality workmanship with fair pricing and clear communication, and we are committed to excellent service on every vehicle that comes through our doors.</p>
+        <div class="brands">
+          <svg class="ic" aria-hidden="true"><use href="#i-car"/></svg>
+          <span>Vehicles we work on include</span>
+          <span class="chip">Audi</span>
+          <span class="chip">Volkswagen</span>
+        </div>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg>
+          <div><h3>Excellent service</h3><p>Careful workmanship on every job, from a small service to an engine overhaul.</p></div>
+        </div>
+        <div class="pillar">
+          <svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>
+          <div><h3>Fair pricing</h3><p>Straightforward prices for the work your vehicle actually needs.</p></div>
+        </div>
+        <div class="pillar">
+          <svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg>
+          <div><h3>Customer satisfaction</h3><p>A job is finished when you are happy with the result.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="workshop" style="padding-top:0">
+    <div class="head">
+      <p class="eyebrow">Inside the workshop</p>
+      <h2>Real people, real tools, right here in Sonheuwel</h2>
+      <p>Lifts, diagnostic equipment and a team that works on your vehicle in our own workshop.</p>
+    </div>
+    <div class="gallery">
+      <figure class="shot">
+        <img src="assets/img/workshop-lift.jpg" width="900" height="1200" alt="A two-post vehicle lift with a blue Volkswagen Polo being repaired beneath it" loading="lazy">
+        <figcaption><b>Proper lifts</b>For brakes, suspension, clutch and gearbox work.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/img/team-at-work.jpg" width="1400" height="1050" alt="Two Wiz Auto Shop technicians working on the front of a Volkswagen Polo" loading="lazy">
+        <figcaption><b>Hands-on team</b>Fault finding and repairs done carefully, step by step.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/img/sign-62-bester.jpg" width="996" height="1018" alt="The Wiz Auto Shop sign at the entrance of 62 Bester Street, with the driveway into the yard" loading="lazy">
+        <figcaption><b>Finding us</b>Look for this sign at 62 Bester Street and drive straight in.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <div class="head">
+          <p class="eyebrow">Book a service</p>
+          <h2>Request a booking or quote</h2>
+          <p>Tell us about your vehicle and what it needs. Book online and we will contact you to confirm a time, or send your details to us on WhatsApp. You can also call us on 079 694 8072.</p>
+        </div>
+        <form class="form" id="bookForm" autocomplete="on" novalidate>
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" placeholder="Full name" autocomplete="name" maxlength="80">
+          </div>
+          <div class="field">
+            <label for="f-phone">Phone number</label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" placeholder="e.g. 082 123 4567" autocomplete="tel" maxlength="20">
+          </div>
+          <div class="field full">
+            <label for="f-vehicle">Vehicle</label>
+            <input id="f-vehicle" name="vehicle" type="text" placeholder="Make, model and year" maxlength="80">
+          </div>
+          <div class="field">
+            <label for="f-date">Preferred date <span class="opt">(optional)</span></label>
+            <input id="f-date" name="date" type="date">
+          </div>
+          <div class="field">
+            <label for="f-time">Preferred time <span class="opt">(optional)</span></label>
+            <select id="f-time" name="time">
+              <option value="">Any time</option>
+              <option>Morning</option>
+              <option>Afternoon</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="f-service">Service needed</label>
+            <select id="f-service" name="service">
+              <option>Engine diagnostics</option>
+              <option>Electrical fault finding</option>
+              <option>Engine overhaul</option>
+              <option>Gearbox repair</option>
+              <option>Clutch replacement</option>
+              <option>Brake repair</option>
+              <option>Suspension</option>
+              <option>Major service</option>
+              <option>Minor service</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="f-notes">Describe the problem</label>
+            <textarea id="f-notes" name="notes" placeholder="Symptoms, warning lights, noises or when the problem started" maxlength="1000"></textarea>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="f-company">Leave this empty</label>
+            <input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="full book-actions">
+            <button class="btn" id="bookBtn" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg><span>Book online</span></button>
+            <a class="btn wa" id="waLink" href="https://wa.me/27796948072" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Book on WhatsApp</a>
+          </div>
+          <p class="full book-note">Book online sends your request straight to the workshop. We will call or WhatsApp you to confirm. Book on WhatsApp opens a chat with your details filled in.</p>
+          <div class="full notice" id="bookMsg" role="status" aria-live="polite"><svg class="ic" aria-hidden="true"><use href="#i-check-circle"/></svg><div></div></div>
+        </form>
+      </div>
+
+      <aside class="details" aria-label="Contact details">
+        <svg class="emblem" aria-hidden="true" viewBox="70 -10 340 430"><use href="#emblem"/></svg>
+        <h3>Visit the workshop</h3>
+        <div class="rows">
+          <div class="row">
+            <svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>
+            <div><div class="lab">Phone</div><div class="val"><a href="tel:+27796948072">079 694 8072</a></div></div>
+            <button class="copy" type="button" data-copy="079 694 8072"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+          </div>
+          <div class="row">
+            <svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>
+            <div><div class="lab">Email</div><div class="val"><a href="mailto:wizautoshop@gmail.com">wizautoshop@gmail.com</a></div></div>
+            <button class="copy" type="button" data-copy="wizautoshop@gmail.com"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+          </div>
+          <div class="row">
+            <svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>
+            <div><div class="lab">Address</div><div class="val">62 Bester Street, Sonheuwel Central<small>Mbombela (Nelspruit), 1201</small></div></div>
+            <button class="copy" type="button" data-copy="62 Bester Street, Sonheuwel Central, Mbombela, 1201"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+          </div>
+          <div class="row">
+            <svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>
+            <div><div class="lab">Hours</div><div class="val">Opens 7:30 am<small>Call to confirm closing time and weekend trading.</small></div></div>
+            <span></span>
+          </div>
+        </div>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=62+Bester+Street+Sonheuwel+Mbombela+1201" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Get directions</a>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <div class="brand" style="margin-bottom:14px">
+        <svg class="mark" aria-hidden="true"><use href="#mark"/></svg>
+        <span class="brand-text"><b>WIZ AUTO SHOP</b><i>Quality and service meet</i></span>
+      </div>
+      <p style="max-width:38ch">Professional auto repair and servicing in Sonheuwel, Mbombela.</p>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Diagnostics and electrical</a></li>
+        <li><a href="#services">Engine and gearbox</a></li>
+        <li><a href="#services">Brakes, clutch and suspension</a></li>
+        <li><a href="#services">Major and minor services</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+27796948072">079 694 8072</a></li>
+        <li><a href="mailto:wizautoshop@gmail.com">wizautoshop@gmail.com</a></li>
+        <li>62 Bester Street, Sonheuwel Central, Mbombela, 1201</li>
+      </ul>
+    </div>
+    <p class="legal">Wiz Auto Shop. All rights reserved. <span aria-hidden="true">·</span> <a href="admin/" rel="nofollow">Staff login</a></p>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script>
+(function () {
+
+  // Light and dark mode toggle. Follows the device until the visitor picks one.
+  var btn = document.getElementById('themeBtn');
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function current() {
+    var a = document.documentElement.getAttribute('data-theme');
+    if (a === 'dark' || a === 'light') return a;
+    return mq && mq.matches ? 'dark' : 'light';
+  }
+  function sync() {
+    var m = current();
+    btn.setAttribute('data-mode', m);
+    btn.setAttribute('aria-label', m === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    btn.querySelector('.theme-text').textContent = m === 'dark' ? 'Light mode' : 'Dark mode';
+  }
+  btn.addEventListener('click', function () {
+    var next = current() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('wiz-theme', next); } catch (e) {}
+    sync();
+  });
+  if (mq && mq.addEventListener) mq.addEventListener('change', sync);
+  sync();
+
+  // ---------------------------------------------------------------
+  // BOOKINGS
+  // The Google Apps Script web app URL lives in config.js (see README.md).
+  // While it is empty the site runs in demo mode: online bookings are
+  // only saved in this browser, so you can test /admin on the same device.
+  var BOOKING_API_URL = (window.WIZ_CONFIG && window.WIZ_CONFIG.bookingApiUrl) || '';
+  // ---------------------------------------------------------------
+
+  var ids = { name: 'f-name', phone: 'f-phone', vehicle: 'f-vehicle', service: 'f-service', date: 'f-date', time: 'f-time', notes: 'f-notes', company: 'f-company' };
+  var link = document.getElementById('waLink');
+  var form = document.getElementById('bookForm');
+  var bookBtn = document.getElementById('bookBtn');
+  var msg = document.getElementById('bookMsg');
+  function el(k) { return document.getElementById(ids[k]); }
+  function val(k) { return (el(k).value || '').trim(); }
+
+  // No dates in the past.
+  (function () {
+    var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
+    el('date').min = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  })();
+
+  function niceDate(iso) {
+    if (!iso) return '';
+    var d = new Date(iso + 'T00:00:00');
+    return isNaN(d) ? iso : d.toLocaleDateString('en-ZA', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
+  function build() {
+    var lines = ['Hi Wiz Auto Shop, I would like to book a service.'];
+    lines.push('Service: ' + val('service'));
+    if (val('vehicle')) lines.push('Vehicle: ' + val('vehicle'));
+    if (val('name')) lines.push('Name: ' + val('name'));
+    if (val('date') || val('time')) lines.push('Preferred: ' + [niceDate(val('date')), val('time')].filter(Boolean).join(', '));
+    if (val('notes')) lines.push('Problem: ' + val('notes'));
+    link.href = 'https://wa.me/27796948072?text=' + encodeURIComponent(lines.join('\n'));
+  }
+  form.addEventListener('input', build);
+  form.addEventListener('change', build);
+  build();
+
+  function show(kind, html) {
+    msg.className = 'full notice show ' + kind;
+    msg.querySelector('use').setAttribute('href', kind === 'ok' ? '#i-check-circle' : '#i-alert');
+    msg.querySelector('div').innerHTML = html;
+  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function mark(k, bad) { el(k).setAttribute('aria-invalid', bad ? 'true' : 'false'); }
+  ['name', 'phone'].forEach(function (k) { el(k).addEventListener('input', function () { mark(k, false); }); });
+
+  function saveDemo(b) {
+    var list = [];
+    try { list = JSON.parse(localStorage.getItem('wiz-bookings-demo') || '[]'); } catch (e) {}
+    b.id = 'WZ-' + String(list.length + 1).padStart(4, '0');
+    b.created = new Date().toISOString();
+    b.status = 'New';
+    list.push(b);
+    try { localStorage.setItem('wiz-bookings-demo', JSON.stringify(list)); } catch (e) {}
+    return Promise.resolve({ ok: true, id: b.id, demo: true });
+  }
+  function sendLive(b) {
+    b.action = 'book';
+    // text/plain avoids a CORS preflight, which Apps Script does not answer.
+    return fetch(BOOKING_API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(b) })
+      .then(function (r) { return r.json(); });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var digits = val('phone').replace(/\D/g, '');
+    var missing = [];
+    if (!val('name')) missing.push('name');
+    if (digits.length < 9 || digits.length > 13) missing.push('phone');
+    mark('name', missing.indexOf('name') > -1);
+    mark('phone', missing.indexOf('phone') > -1);
+    if (missing.length) {
+      show('err', 'Please add your ' + (missing.length === 2 ? 'name and a phone number' : missing[0] === 'name' ? 'name' : 'phone number') + ' so we can confirm your booking.');
+      el(missing[0]).focus();
+      return;
+    }
+    var booking = { name: val('name'), phone: val('phone'), vehicle: val('vehicle'), service: val('service'), date: val('date'), time: val('time'), notes: val('notes'), company: val('company') };
+    if (booking.company) { form.reset(); show('ok', 'Thanks, your booking request has been sent.'); return; } // bot trap
+
+    var label = bookBtn.querySelector('span');
+    bookBtn.disabled = true; label.textContent = 'Sending…';
+    (BOOKING_API_URL ? sendLive(booking) : saveDemo(booking)).then(function (res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'failed');
+      form.reset(); build();
+      show('ok', '<div><b>Booking request sent.</b> Your reference is <b>' + esc(res.id) + '</b>. We will contact you on ' + esc(booking.phone) + ' to confirm a time.' + (res.demo ? '<br><small>Demo mode: saved in this browser only.</small>' : '') + '</div>');
+    }).catch(function () {
+      show('err', 'Sorry, we could not send your booking just now. Please use <b>Book on WhatsApp</b> or call us on <a href="tel:+27796948072">079 694 8072</a>.');
+    }).then(function () {
+      bookBtn.disabled = false; label.textContent = 'Book online';
+    });
+  });
+
+  function flash(btn, text) {
+    var s = btn.querySelector('span');
+    var old = s.textContent;
+    s.textContent = text;
+    setTimeout(function () { s.textContent = old; }, 1800);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy');
+      function fallback() {
+        var el = btn.closest('.row').querySelector('.val');
+        var r = document.createRange();
+        r.selectNodeContents(el);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(r);
+        flash(btn, 'Selected');
+      }
+      try {
+        navigator.clipboard.writeText(text).then(function () { flash(btn, 'Copied'); }, fallback);
+      } catch (err) { fallback(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
